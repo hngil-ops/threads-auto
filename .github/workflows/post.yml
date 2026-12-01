@@ -1,5 +1,5 @@
 name: threads
-on: {schedule: [{cron: '*/30 * * * *'}], workflow_dispatch: null}
+on: {schedule: [{cron: '*/5 * * * *'}], workflow_dispatch: null}
 permissions: {contents: write}
 concurrency: {group: threads-post, cancel-in-progress: false}
 jobs: {post: {runs-on: ubuntu-latest, steps: [
