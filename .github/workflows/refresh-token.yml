@@ -1,0 +1,28 @@
+name: threads-token-refresh
+
+on:
+  # 매월 1일·15일 00:00 UTC = 한국시간 09:00. 60일 만료 전에 두 번씩 갱신한다.
+  schedule:
+    - cron: '0 0 1,15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: threads-token-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 토큰 갱신
+        env:
+          THREADS_ACCOUNTS: ${{ secrets.THREADS_ACCOUNTS }}
+          GH_PAT: ${{ secrets.GH_PAT }} # 있으면 Secret 자동 갱신, 없으면 알림만
+          GH_TOKEN: ${{ github.token }} # Issue 로 알림 남길 때 쓰는 기본 토큰
+          REPO: ${{ github.repository }}
+        run: python3 scripts/refresh_tokens.py

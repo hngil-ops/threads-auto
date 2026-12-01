@@ -1,0 +1,43 @@
+name: threads
+
+on:
+  # 30분마다 자동 실행. 외부 cron-job.org 없이 GitHub Actions 만으로 돈다.
+  # 주의: GitHub 의 schedule 은 트래픽이 몰리면 몇 분~수십 분 늦게 깨어난다.
+  #       정확한 분 단위 발행이 필요하면 workflow_dispatch 를 밖에서 호출해 보완한다.
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write # 발행 결과(schedule.txt·done/)를 커밋·푸시하려면 필요
+
+# 앞 회차가 끝나기 전에 다음 회차가 겹쳐 돌면 같은 글이 두 번 올라갈 수 있다.
+# 동시 실행을 막아 항상 한 회차씩 끝까지 돌린다.
+concurrency:
+  group: threads-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 예약 확인 · 발행
+        run: python3 run.py
+        env:
+          THREADS_ACCOUNTS: ${{ secrets.THREADS_ACCOUNTS }}
+
+      - name: 발행 결과 커밋
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          if git diff --staged --quiet; then
+            echo "바뀐 예약 없음"
+            exit 0
+          fi
+          git commit -m "posted: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          # 그 사이 사람이 푸시했을 수 있으니 얹고 올린다
+          git pull --rebase --quiet origin "${GITHUB_REF_NAME}" || true
+          git push
