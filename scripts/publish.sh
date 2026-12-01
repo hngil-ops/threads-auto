@@ -8,7 +8,7 @@ if git diff --staged --quiet; then
   echo "바뀐 예약 없음"
   exit 0
 fi
-git commit -m "posted: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+git commit --allow-empty -m "posted: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 # 그 사이 사람이 푸시했을 수 있으니 얹고 올린다
 git pull --rebase --quiet origin "${GITHUB_REF_NAME}" || true
 git push
