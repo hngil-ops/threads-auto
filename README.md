@@ -175,6 +175,11 @@ THREADS_ACCOUNTS='{"ant_onio_k":{"token":"...","user_id":"..."}}' python3 script
 
 ## 9. 출처
 
-- 원본: [seongji-code/trace-threads](https://github.com/seongji-code/trace-threads) — `run.py` 는 원본과 같은 경로 규약을
-  그대로 쓰기 위해 수정하지 않았습니다. (본문 파일 경로, `---` 첫 댓글, 탭 4칸 예약표, 캐러셀 동작 모두 동일)
-- 추가한 것: 30분 cron + 동시 실행 방지, `posts/` 정리, `@ant_onio_k` 계정/기본 댓글, 토큰 자동 갱신 워크플로우.
+- 원본: [seongji-code/trace-threads](https://github.com/seongji-code/trace-threads) — `run.py` 는 원본의 경로 규약과 동작
+  (본문 파일 경로, `---` 첫 댓글, 탭 4칸 예약표, 캐러셀, 발행 후 `done/` 이동)을 그대로 쓰고, 토큰이 없을 때의
+  오류 문구만 읽기 쉽게 바꿨습니다.
+- 추가한 것: 30분 cron + 동시 실행 방지, `posts/` 정리, `@ant_onio_k` 계정/기본 댓글, 토큰 자동 갱신 워크플로우,
+  발행 결과 커밋 단계(`scripts/publish.sh`) 분리.
+- 워크플로우 yml 두 개는 **한 줄에 키 하나씩 쓰는 flow 스타일**(`on: {schedule: [...]}`)입니다. GitHub 웹 편집기가
+  줄바꿈마다 앞 줄 들여쓰기를 복사해 블록 스타일이 깨지는 문제가 있어 일부러 이렇게 두었습니다. 고칠 때도 이 모양을
+  유지하면 웹에서 편집해도 깨지지 않습니다.

@@ -67,8 +67,16 @@ def wait_ready(container, token, tries=20):
 def creds(account):
     """계정별 토큰. THREADS_ACCOUNTS(JSON) 우선, 없으면 로컬 accounts/<계정>/token.json."""
     blob = os.environ.get("THREADS_ACCOUNTS")
-    a = (json.loads(blob)[account] if blob
-         else json.loads((ROOT / "accounts" / account / "token.json").read_text()))
+    if blob:
+        data = json.loads(blob)
+        if account not in data:
+            raise RuntimeError(f"THREADS_ACCOUNTS 에 '{account}' 계정이 없습니다")
+        a = data[account]
+    else:
+        f = ROOT / "accounts" / account / "token.json"
+        if not f.exists():
+            raise RuntimeError("THREADS_ACCOUNTS Secret(또는 accounts/<계정>/token.json)이 없습니다")
+        a = json.loads(f.read_text(encoding="utf-8"))
     return a["token"], a["user_id"]
 
 
