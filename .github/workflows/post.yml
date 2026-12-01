@@ -1,8 +1,12 @@
+# 스레드 예약 발행 — 예약 트리거(on:)는 파일 맨 아래에 있습니다
 name: threads
-on: {schedule: [{cron: '*/5 * * * *'}], workflow_dispatch: null}
 permissions: {contents: write}
 concurrency: {group: threads-post, cancel-in-progress: false}
 jobs: {post: {runs-on: ubuntu-latest, steps: [
 {uses: actions/checkout@v4},
 {name: '예약 확인 · 발행', run: 'python3 run.py', env: {THREADS_ACCOUNTS: '${{ secrets.THREADS_ACCOUNTS }}'}},
 {name: '발행 결과 커밋', run: 'bash scripts/publish.sh'}]}}
+on:
+  schedule:
+  - cron: '*/5 * * * *'
+  workflow_dispatch:
