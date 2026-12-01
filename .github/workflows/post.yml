@@ -1,4 +1,4 @@
-# 스레드 예약 발행 — 예약 트리거(on:)는 파일 맨 아래에 있습니다
+# 30분마다 자동 실행 — 예약 트리거(on:)는 파일 맨 아래에 있습니다 (웹 편집기 들여쓰기 문제 회피)
 name: threads
 permissions: {contents: write}
 concurrency: {group: threads-post, cancel-in-progress: false}
@@ -8,5 +8,5 @@ jobs: {post: {runs-on: ubuntu-latest, steps: [
 {name: '발행 결과 커밋', run: 'bash scripts/publish.sh'}]}}
 on:
   schedule:
-  - cron: '*/5 * * * *'
+  - cron: '*/30 * * * *'
   workflow_dispatch:
